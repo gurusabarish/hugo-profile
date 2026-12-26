@@ -1,7 +1,10 @@
 {{ if .Site.Params.achievements.enable | default false }}
 {{- $achievements := .Site.Language.Params.achievements | default .Site.Params.achievements -}}
 {{- $displayMode := .Site.Params.achievements.displayMode | default "inline" -}}
-{{- $previewCount := int (.Site.Params.achievements.homePreviewCount | default 3) -}}
+{{- $previewCount := 3 -}}
+{{- if isset .Site.Params.achievements "homepreviewcount" -}}
+    {{- $previewCount = int .Site.Params.achievements.homePreviewCount -}}
+{{- end -}}
 {{- $title := $achievements.title | default .Site.Params.achievements.title | default (i18n "achievements") -}}
 {{- $achievementsPage := site.GetPage "section" "achievements" -}}
 {{- $achievementsURL := printf "%sachievements/" .Site.Home.RelPermalink -}}

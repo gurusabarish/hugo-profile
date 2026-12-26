@@ -1,7 +1,10 @@
 {{ if .Site.Params.projects.enable | default false }}
 {{- $projects := .Site.Language.Params.projects | default .Site.Params.projects -}}
 {{- $displayMode := .Site.Params.projects.displayMode | default "inline" -}}
-{{- $previewCount := int (.Site.Params.projects.homePreviewCount | default 3) -}}
+{{- $previewCount := 3 -}}
+{{- if isset .Site.Params.projects "homepreviewcount" -}}
+    {{- $previewCount = int .Site.Params.projects.homePreviewCount -}}
+{{- end -}}
 {{- $title := $projects.title | default .Site.Params.projects.title | default (i18n "projects") -}}
 {{- $projectPages := where .Site.RegularPages "Type" "projects" -}}
 {{- $projectsPage := site.GetPage "section" "projects" -}}
