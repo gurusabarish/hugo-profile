@@ -732,6 +732,8 @@ params:
   # Achievements
   achievements:
     enable: true
+    displayMode: "inline" # "inline" (default) or "separate"
+    homePreviewCount: 3    # Cards shown on the homepage in separate mode; 0 shows only the page link
     # title: "Custom Name"
     items:
       - title: Google kickstart runner
@@ -754,6 +756,8 @@ params:
   # projects
   projects:
     enable: true
+    displayMode: "inline" # "inline" (default) or "separate"
+    homePreviewCount: 3    # Cards shown on the homepage in separate mode; 0 shows only the page link
     # title: "Custom Name"
     items:
       - title: Hugo Profile

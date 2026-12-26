@@ -1,11 +1,18 @@
 {{ if .Site.Params.achievements.enable | default false }}
 {{- $achievements := .Site.Language.Params.achievements | default .Site.Params.achievements -}}
+{{- $displayMode := .Site.Params.achievements.displayMode | default "inline" -}}
+{{- $previewCount := int (.Site.Params.achievements.homePreviewCount | default 3) -}}
+{{- $title := $achievements.title | default .Site.Params.achievements.title | default (i18n "achievements") -}}
+{{- $achievementsPage := site.GetPage "section" "achievements" -}}
+{{- $achievementsURL := printf "%sachievements/" .Site.Home.RelPermalink -}}
+{{- if $achievementsPage -}}{{- $achievementsURL = $achievementsPage.RelPermalink -}}{{- end -}}
 <section id="achievements" class="py-5">
     <div class="container">
-        <h3 class="text-center">{{ $achievements.title | default .Site.Params.achievements.title | default (i18n "achievements") }}</h3>
+        <h3 class="text-center">{{ $title }}</h3>
         <div class="px-0 px-md-5 px-lg-5">
             <div class="row justify-content-center px-3 px-md-5 px-lg-5">
-                {{ range $achievements.items | default .Site.Params.achievements.items }}
+                {{ range $index, $achievement := $achievements.items | default .Site.Params.achievements.items }}
+                {{ if or (ne $displayMode "separate") (lt $index $previewCount) }}
                 {{ if .url }}
                 <div class="col-lg-4 col-md-6 my-3">
                     <a class="card my-3 h-100 p-3" href="{{ .url }}" title="{{ .title }}" target="_blank">
@@ -40,8 +47,14 @@
                 </div>
                 {{ end }}
                 {{ end }}
+                {{ end }}
             </div>
         </div>
+        {{ if eq $displayMode "separate" }}
+        <div class="text-center mt-3">
+            <a class="btn btn-outline-info" href="{{ $achievementsURL }}">View all {{ $title }}</a>
+        </div>
+        {{ end }}
     </div>
 </section>
 {{ end }}

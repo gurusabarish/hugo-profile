@@ -124,6 +124,8 @@ The tab id is derived from the company name and the first job's date, so keep th
 ```yaml
   projects:
     enable: true
+    displayMode: "inline"          # "inline" (default) or "separate"
+    homePreviewCount: 3             # Homepage cards in separate mode; 0 shows only the page link
     # title: "Custom Name"
     items:
       - title: Hugo Profile
@@ -140,6 +142,8 @@ The tab id is derived from the company name and the first job's date, so keep th
             url: https://github.com/gurusabarish/hugo-profile
 ```
 
+In `inline` mode, all configured cards and project pages appear on the homepage. Set `displayMode: "separate"` to show only `homePreviewCount` cards there and link to a full `/projects/` page. Add `content/projects/_index.md` to create that page. Set the count to `0` for a link-only homepage section. The full page includes cards from `params.projects.items` and project content pages.
+
 Cards are also generated from any page of the `projects` content type – see [Project Pages](Project-Pages).
 
 ## Achievements
@@ -147,6 +151,8 @@ Cards are also generated from any page of the `projects` content type – see [P
 ```yaml
   achievements:
     enable: true
+    displayMode: "inline"          # "inline" (default) or "separate"
+    homePreviewCount: 3             # Homepage cards in separate mode; 0 shows only the page link
     # title: "Custom Name"
     items:
       - title: Google kickstart runner
@@ -154,6 +160,8 @@ Cards are also generated from any page of the `projects` content type – see [P
         url: https://example.com     # Optional: makes the whole card a link
         image: /images/achievement.jpg   # Optional
 ```
+
+In `separate` mode, create `content/achievements/_index.md` for the full achievements page. Its front matter can set `url: /certifications/` to use a custom route. The homepage shows the first `homePreviewCount` cards and links to that page.
 
 ## Contact
 

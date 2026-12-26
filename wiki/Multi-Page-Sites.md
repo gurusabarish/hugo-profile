@@ -11,6 +11,7 @@ Hugo Profile is a **single-page portfolio** (the homepage holds Hero, About, Exp
 | `/blogs/<post>/` | `content/blogs/<post>.md` | `_default/single.html` | Post with TOC, tags, share, comments. |
 | `/gallery/` | `content/gallery.md` with `layout: "gallery"` | `_default/gallery.html` | See [Gallery](Gallery). |
 | `/projects/` | `content/projects/_index.md` | `projects/list.html` | See [Project Pages](Project-Pages). |
+| `/achievements/` (or a custom URL) | `content/achievements/_index.md` | `achievements/list.html` | Full list from `params.achievements.items`; see [Homepage Sections](Homepage-Sections#achievements). |
 | `/about/` (example) | `content/about.md` with `layout: "about"` | `_default/about.html` | Standalone profile page. |
 | `/tags/<tag>/` | Generated from front-matter `tags` | `_default/list.html` | Automatic. |
 | `/404.html` | `layouts/404.html` | – | Automatic. |
