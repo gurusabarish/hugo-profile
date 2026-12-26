@@ -1,5 +1,6 @@
 {{ define "head" }}
 <meta name="description" content="{{ .Title }} of {{ .Site.Title }}">
+<link rel="stylesheet" href="{{ (printf "%scss/index.css" (.Site.Params.staticPath | default "")) | relURL }}" media="all">
 <link rel="stylesheet" href="{{ (printf "%scss/projects.css" (.Site.Params.staticPath | default "")) | relURL }}" media="all">
 
 <!-- fontawesome -->
@@ -24,7 +25,7 @@
             {{ end }}
                 {{ if .image }}
                 <div class="card-head">
-                    <img class="card-img-top" src="{{ .image }}" alt="{{ .title }}">
+                    <img class="card-img-top" src="{{ .image | relURL }}" alt="{{ .title }}">
                 </div>
                 {{ end }}
                 <div class="card-body bg-transparent">
