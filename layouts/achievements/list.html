@@ -1,0 +1,46 @@
+{{ define "head" }}
+<meta name="description" content="{{ .Title }} of {{ .Site.Title }}">
+<link rel="stylesheet" href="{{ (printf "%scss/index.css" (.Site.Params.staticPath | default "")) | relURL }}" media="all">
+<link rel="stylesheet" href="{{ (printf "%scss/projects.css" (.Site.Params.staticPath | default "")) | relURL }}" media="all">
+
+<!-- fontawesome -->
+<script defer src="{{ (printf "%sfontawesome-6/all-6.4.2.js" (.Site.Params.staticPath | default "")) | relURL }}"></script>
+{{ end }}
+
+{{ define "title" }}
+{{ .Title }} | {{ .Site.Title }}
+{{ end }}
+
+{{ define "main" }}
+{{- $achievements := .Site.Language.Params.achievements | default .Site.Params.achievements -}}
+<div class="container pt-5" id="achievements">
+    <h2 class="text-center pb-2">{{ .Title }}</h2>
+    <div class="row justify-content-center px-3 px-md-5">
+        {{ range $achievements.items }}
+        <div class="col-lg-4 col-md-6 my-3">
+            {{ if .url }}
+            <a class="card my-3 h-100 p-3" href="{{ .url }}" title="{{ .title }}" target="_blank">
+            {{ else }}
+            <div class="card my-3 h-100 p-3" title="{{ .title }}">
+            {{ end }}
+                {{ if .image }}
+                <div class="card-head">
+                    <img class="card-img-top" src="{{ .image | relURL }}" alt="{{ .title }}">
+                </div>
+                {{ end }}
+                <div class="card-body bg-transparent">
+                    <h5 class="card-title bg-transparent">{{ .title }}</h5>
+                    <div class="card-text secondary-font">
+                        {{ .content }}
+                    </div>
+                </div>
+            {{ if .url }}
+            </a>
+            {{ else }}
+            </div>
+            {{ end }}
+        </div>
+        {{ end }}
+    </div>
+</div>
+{{ end }}

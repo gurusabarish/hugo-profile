@@ -1,4 +1,14 @@
 {{- /* theme is auto */}}
+{{- $projectsHref := printf "%s#projects" .Site.Home.RelPermalink -}}
+{{- if eq .Site.Params.projects.displayMode "separate" -}}
+    {{- $projectsPage := site.GetPage "section" "projects" -}}
+    {{- if $projectsPage -}}{{- $projectsHref = $projectsPage.RelPermalink -}}{{- else -}}{{- $projectsHref = printf "%sprojects/" .Site.Home.RelPermalink -}}{{- end -}}
+{{- end -}}
+{{- $achievementsHref := printf "%s#achievements" .Site.Home.RelPermalink -}}
+{{- if eq .Site.Params.achievements.displayMode "separate" -}}
+    {{- $achievementsPage := site.GetPage "section" "achievements" -}}
+    {{- if $achievementsPage -}}{{- $achievementsHref = $achievementsPage.RelPermalink -}}{{- else -}}{{- $achievementsHref = printf "%sachievements/" .Site.Home.RelPermalink -}}{{- end -}}
+{{- end -}}
 <script>
     let localStorageValue = localStorage.getItem("pref-theme");
     let mediaQuery = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -117,7 +127,7 @@
 
                     {{ if and (.Site.Params.projects.enable | default false) (not (.Site.Params.navbar.menus.disableProjects | default false)) }}
                     <li class="nav-item navbar-text">
-                        <a class="nav-link" href="{{ .Site.Home.RelPermalink }}#projects"
+                        <a class="nav-link" href="{{ $projectsHref }}"
                             aria-label="projects">
                             {{ .Site.Params.projects.title | default (i18n "nav_projects") }}
                         </a>
@@ -126,7 +136,7 @@
 
                     {{ if and (.Site.Params.achievements.enable | default false) (not (.Site.Params.navbar.menus.disableAchievements | default false)) }}
                     <li class="nav-item navbar-text">
-                        <a class="nav-link" href="{{ .Site.Home.RelPermalink }}#achievements"
+                        <a class="nav-link" href="{{ $achievementsHref }}"
                             aria-label="achievements">
                             {{ .Site.Params.achievements.title | default (i18n "nav_achievements") }}
                         </a>

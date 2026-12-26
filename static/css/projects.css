@@ -62,3 +62,19 @@
 #projects .float-end .btn:focus {
     box-shadow: none !important;
 }
+
+.section-page-link {
+    border: 1px solid var(--primary-color) !important;
+    border-radius: .75rem;
+    color: var(--text-color) !important;
+    transition: none;
+}
+
+.section-page-link:hover {
+    background-color: var(--secondary-color) !important;
+    color: var(--text-color) !important;
+}
+
+.section-page-link:focus {
+    box-shadow: none !important;
+}
